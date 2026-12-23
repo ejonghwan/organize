@@ -238,7 +238,7 @@
 
       const check = () => {
         document.querySelector(".timehoho1").innerHTML =
-          `총 분 : ${nowCheck} - ${isCheck ? "시간 안" : "시간 외"}`;
+          `현재 총 분 : ${nowCheck} <br /> 시작시간 : ${start} <br /> 종료시간 : ${end} <br />  ${isCheck ? "시간 안" : "시간 외"} `;
         if (hoho()) {
           console.log("true");
           document.querySelector(".timehoho").style.display = "block";
