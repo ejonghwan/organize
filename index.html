@@ -216,24 +216,35 @@
     <br /><br /><br /><br /><br /><br />
 
     <div>test</div>
-    <button type="button" onclick="check()">click me</button>
+    <button type="button" style="width: 100%; height: 100px" onclick="check()">
+      click me
+    </button>
+    <div class="timehoho1"></div>
     <div class="timehoho" style="display: none">timehoho</div>
 
     <script>
+      const start = 23 * 60 + 15;
+      const end = 0 * 60 + 15;
+      let now;
+      let nowCheck;
+      let isCheck;
+
       const hoho = () => {
-        const now = new Date();
-        const nowCheck = now.getHours() * 60 + now.getMinutes();
-        const start = 23 * 60 + 15;
-        const end = 0 * 60 + 15;
-        return nowCheck >= start || nowCheck <= end;
+        now = new Date();
+        nowCheck = now.getHours() * 60 + now.getMinutes();
+        isCheck = nowCheck >= start || nowCheck <= end;
+        return isCheck;
       };
 
       const check = () => {
+        document.querySelector(".timehoho1").innerHTML =
+          `총 분 : ${nowCheck} - ${isCheck ? "시간 안" : "시간 외"}`;
         if (hoho()) {
           console.log("true");
           document.querySelector(".timehoho").style.display = "block";
         } else {
           console.log("false");
+          document.querySelector(".timehoho").style.display = "none";
           document.querySelector(".timehoho").style.display = "none";
         }
       };
